@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>결제 완료 | Goods Shop</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-nav" id="nav"></header>
+
+  <main>
+    <div class="card form-card">
+      <h2 style="margin-top:0;">결제 처리 중...</h2>
+      <div id="alert"></div>
+      <div id="detail" class="muted" style="font-size:14px;"></div>
+      <div style="margin-top:18px; display:flex; gap:8px;">
+        <a href="history.html" class="btn">결제 내역 보기</a>
+        <a href="products.html" class="btn btn-ghost">계속 쇼핑</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/payment-success.js"></script>
+</body>
+</html>

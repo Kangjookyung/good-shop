@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>결제 실패 | Goods Shop</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-nav" id="nav"></header>
+
+  <main>
+    <div class="card form-card">
+      <h2 style="margin-top:0;">결제가 완료되지 않았습니다</h2>
+      <div id="alert"></div>
+      <div id="detail" class="muted" style="font-size:14px;"></div>
+      <div style="margin-top:18px;">
+        <a href="products.html" class="btn">상품 목록으로</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code') || 'UNKNOWN';
+      const message = params.get('message') || '알 수 없는 사유로 결제가 중단되었습니다.';
+      document.getElementById('alert').innerHTML =
+        `<div class="alert alert-error">${message}</div>`;
+      document.getElementById('detail').innerHTML = `에러 코드: <code>${code}</code>`;
+      sessionStorage.removeItem('pendingOrder');
+    })();
+  </script>
+</body>
+</html>
